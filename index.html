@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENAIbot - Diadema</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <div>
+        <h1>SENAIbot Manuel Garcia Filho</h1>
+        <p>Assistente virtual do SENAI Diadema</p>
+      </div>
+      <button class="botao-secundario" onclick="rolarChat()">Ir para o chat</button>
+    </div>
+  </header>
+
+  <main class="pagina">
+
+    <section class="hero">
+      <div class="hero-texto">
+        <span class="tag">Projeto acadêmico</span>
+        <h2>Atendimento rápido para dúvidas sobre matrícula, cursos, documentos e contato.</h2>
+        <p>
+          Este chatbot responde apenas assuntos relacionados ao SENAI.
+          A temperatura e os tokens aparecem na tela e podem ser ajustados.
+        </p>
+        <div class="hero-botoes">
+          <button onclick="enviarPergunta('Como faço matrícula?')">Matrícula</button>
+          <button onclick="enviarPergunta('Tem cursos técnicos abertos?')">Cursos</button>
+          <button onclick="enviarPergunta('Qual o telefone de contato?')">Contato</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Informações do chatbot</h3>
+        <div class="info-linha">
+          <span>Temperatura</span>
+          <strong id="tempValor">0.3</strong>
+        </div>
+        <div class="info-linha">
+          <span>Tokens máximos</span>
+          <strong id="tokenValor">60</strong>
+        </div>
+        <div class="info-linha">
+          <span>Respostas</span>
+          <strong>Somente SENAI</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="painel">
+      <div class="painel-bloco">
+        <h3>Temperatura</h3>
+        <p>Controla a variação das respostas.</p>
+        <input id="temperatura" type="range" min="0.1" max="1.0" step="0.1" value="0.3">
+      </div>
+
+      <div class="painel-bloco">
+        <h3>Tokens máximos</h3>
+        <p>Limita o tamanho da resposta.</p>
+        <input id="tokens" type="range" min="20" max="120" step="5" value="60">
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <h3>Matrícula</h3>
+        <p>Orientações sobre inscrição e documentos.</p>
+      </div>
+      <div class="card">
+        <h3>Cursos técnicos</h3>
+        <p>Consulta de cursos e vagas abertas.</p>
+      </div>
+      <div class="card">
+        <h3>Contato</h3>
+        <p>Telefone e atendimento da unidade.</p>
+      </div>
+    </section>
+
+    <section id="chat-section" class="chat-container">
+      <div class="chat-header">
+        <div>
+          <h2>Chat SENAI</h2>
+          <p>Faça quantas perguntas quiser</p>
+        </div>
+        <span class="status">Online</span>
+      </div>
+
+      <div id="chat" class="chat-box">
+        <div class="mensagem bot">
+          Olá! Eu sou o SENAIbot do SENAI Diadema. Posso ajudar com matrícula, cursos, documentos, horários, contato, valores, bolsas e muito mais.
+        </div>
+      </div>
+
+      <div class="atalhos">
+        <button onclick="enviarPergunta('Como faço matrícula?')">Matrícula</button>
+        <button onclick="enviarPergunta('Quais cursos técnicos estão abertos?')">Cursos</button>
+        <button onclick="enviarPergunta('Quais documentos preciso?')">Documentos</button>
+        <button onclick="enviarPergunta('Qual o telefone de contato?')">Telefone</button>
+        <button onclick="enviarPergunta('Quanto custa o curso?')">Valores</button>
+        <button onclick="enviarPergunta('Tem bolsa?')">Bolsa</button>
+        <button onclick="enviarPergunta('Qual a duração do curso?')">Duração</button>
+        <button onclick="enviarPergunta('Tem estágio?')">Estágio</button>
+        <button onclick="enviarPergunta('O curso dá certificado?')">Certificado</button>
+        <button onclick="enviarPergunta('Quais áreas existem no SENAI?')">Áreas</button>
+        <button onclick="enviarPergunta('Qual o horário de atendimento?')">Horário</button>
+        <button onclick="enviarPergunta('Oi')">Saudação</button>
+      </div>
+
+      <form class="entrada" id="chatForm">
+        <input id="pergunta" type="text" placeholder="Digite sua dúvida sobre o SENAI..." autocomplete="off">
+        <button type="submit">Enviar</button>
+      </form>
+
+      <div class="rodape-chat">
+        <span id="statusTexto">Temperatura: 0.3 | Tokens: 60</span>
+        <span id="tokensUsados">Última resposta: 0 tokens</span>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>Perguntas frequentes</h2>
+
+      <div class="faq-item">
+        <h3>Como faço matrícula?</h3>
+        <p>Procure a secretaria da unidade ou o portal oficial do SENAI.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>O chatbot responde outras escolas?</h3>
+        <p>Não. Ele responde apenas perguntas relacionadas ao SENAI.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Posso perguntar várias vezes?</h3>
+        <p>Sim. O chat foi feito para continuar respondendo sem limite de mensagens.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
